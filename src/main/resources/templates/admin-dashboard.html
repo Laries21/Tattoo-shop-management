@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2 style="color:#e11d48;">Admin Dashboard</h2>
+    <a href="/admin/logout">Logout</a>
+</div>
+
+<div style="padding:30px;">
+
+    <a href="/admin/add-tattoo" class="btn">+ Add Tattoo</a>
+
+    <table style="margin-top:20px;">
+        <tr>
+            <th>Customer</th>
+            <th>Tattoo</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        <tr th:each="b : ${bookings}">
+            <td th:text="${b.customerName}"></td>
+            <td th:text="${b.tattoo.designName}"></td>
+            <td th:text="${b.status}"></td>
+            <td>
+                <a th:href="@{/admin/approve/{id}(id=${b.id})}" style="color:lime;">Approve</a>
+            </td>
+        </tr>
+    </table>
+
+</div>
+
+</body>
+</html>

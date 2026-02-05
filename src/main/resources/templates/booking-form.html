@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Book Tattoo</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body style="display:flex;justify-content:center;align-items:center;height:100vh;">
+
+<form action="/book" method="post" class="form-box">
+
+    <h2 style="color:#e11d48;margin-bottom:20px;">Book Tattoo</h2>
+
+    <!-- ✅ IMPORTANT: tattoo id -->
+    <input type="hidden"
+           name="tattoo.id"
+           th:value="${tattoo.id}">
+
+    <!-- ✅ PHONE -->
+    <input
+        type="text"
+        name="phone"
+        placeholder="Enter 10 digit mobile number"
+        maxlength="10"
+        required
+        oninput="validatePhone(this)">
+
+    <input
+        type="text"
+        name="customerName"
+        placeholder="Your Name"
+        required>
+
+    <input
+        type="email"
+        name="email"
+        placeholder="Email"
+        required>
+
+    <button type="submit" class="btn">Confirm Booking</button>
+
+</form>
+
+<script>
+function validatePhone(input) {
+    input.value = input.value.replace(/[^0-9]/g, '');
+    if (input.value.length !== 10) {
+        input.setCustomValidity("Phone number must be exactly 10 digits");
+    } else {
+        input.setCustomValidity("");
+    }
+}
+</script>
+
+</body>
+</html>

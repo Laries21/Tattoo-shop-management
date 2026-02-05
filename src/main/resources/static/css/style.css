@@ -1,0 +1,102 @@
+/* ===== GLOBAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #0f0f0f;
+    color: #fff;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    background: #111;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar a {
+    color: #aaa;
+    margin-left: 20px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #e11d48;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+    background: #e11d48;
+    padding: 12px 28px;
+    border-radius: 6px;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #be123c;
+}
+
+/* ===== CARDS ===== */
+.card {
+    background: #161616;
+    padding: 20px;
+    border-radius: 12px;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+/* ===== FORM ===== */
+.form-box {
+    background: #161616;
+    padding: 30px;
+    width: 380px;
+    border-radius: 12px;
+}
+
+.form-box input {
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: #0f0f0f;
+    border: 1px solid #333;
+    color: #fff;
+}
+
+/* ===== TABLE ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th, table td {
+    border: 1px solid #333;
+    padding: 12px;
+    text-align: center;
+}
+
+table th {
+    background: #0f0f0f;
+}
+
+/* ===== ANIMATION ===== */
+.fade-in {
+    animation: fade 1s ease-in;
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

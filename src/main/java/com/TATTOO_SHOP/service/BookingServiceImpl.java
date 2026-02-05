@@ -1,0 +1,90 @@
+package com.TATTOO_SHOP.service;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.TATTOO_SHOP.entity.Booking;
+import com.TATTOO_SHOP.entity.Tattoo;
+import com.TATTOO_SHOP.repository.BookingRepository;
+import com.TATTOO_SHOP.repository.TattooRepository;
+
+@Service
+public class BookingServiceImpl implements BookingService {
+
+    @Autowired
+    private BookingRepository bookingRepository;
+
+    @Autowired
+    private TattooRepository tattooRepository;
+
+    @Autowired
+    private EmailService emailService;
+
+    // 1️⃣ GUEST – CREATE BOOKING
+    @Override
+    public Booking createBooking(Booking booking) {
+
+        Long tattooId = booking.getTattoo().getId();
+
+        Tattoo tattoo = tattooRepository.findById(tattooId)
+                .orElseThrow(() -> new RuntimeException("Tattoo not found"));
+
+        booking.setTattoo(tattoo);
+        booking.setStatus("PENDING");
+
+        // ✅ FIX: SET BOOKING DATE AS STRING
+        booking.setBookingDate(
+            LocalDateTime.now()
+                .format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))
+        );
+
+        Booking savedBooking = bookingRepository.save(booking);
+
+        // 📧 Pending email (NOW SAFE)
+        emailService.sendBookingPendingEmail(
+                savedBooking.getEmail(),
+                savedBooking.getCustomerName(),
+                tattoo.getDesignName(),
+                savedBooking.getBookingDate()
+        );
+
+        return savedBooking;
+    }
+
+    // 2️⃣ ADMIN – VIEW ALL BOOKINGS
+    @Override
+    public List<Booking> getAllBookings() {
+        return bookingRepository.findAll();
+    }
+
+    // 3️⃣ ADMIN – APPROVE BOOKING
+    @Override
+    public Booking approveBooking(Long id) {
+
+        Booking booking = bookingRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Booking not found"));
+
+        booking.setStatus("APPROVED");
+        Booking updatedBooking = bookingRepository.save(booking);
+
+        // 📧 Approval email
+        emailService.sendBookingApprovedEmail(
+                updatedBooking.getEmail(),
+                updatedBooking.getCustomerName(),
+                updatedBooking.getTattoo().getDesignName(),
+                updatedBooking.getTattoo().getPrice(),
+                updatedBooking.getBookingDate()
+        );
+
+        return updatedBooking;
+    }
+
+    @Override
+    public Booking saveBooking(Booking booking) {
+        return createBooking(booking);
+    }
+}

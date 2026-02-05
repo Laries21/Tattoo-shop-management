@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Ink Tattoo Studio</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+
+    <!-- JS -->
+    <script src="/js/app.js" defer></script>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<div class="navbar">
+    <h2 style="color:#e11d48;">INK TATTOO</h2>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/tattoos">Tattoos</a>
+        <a href="/admin/login">Admin</a>
+    </div>
+</div>
+
+<!-- ================= HERO SECTION ================= -->
+<section style="
+    height: 90vh;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                url('/images/tattoo-bg.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+">
+
+    <div style="text-align:center;">
+        <h1 style="font-size:60px; margin-bottom:15px;">
+            Express Your <span style="color:#e11d48;">Ink</span>
+        </h1>
+
+        <p style="color:#ccc; font-size:18px; margin-bottom:30px;">
+            Premium Tattoo Studio · Trusted Artists · Clean Designs
+        </p>
+
+        <a href="/tattoos" class="btn">Explore Tattoos</a>
+    </div>
+
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section style="padding:70px 60px; text-align:center;">
+    <h2 style="color:#e11d48;">Why Choose Us?</h2>
+
+    <p style="max-width:700px; margin:20px auto; color:#aaa;">
+        We are a professional tattoo studio offering custom designs,
+        hygiene-certified tools, and experienced artists.
+        Book your tattoo confidently with our online booking system.
+    </p>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section style="
+    padding:40px 60px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap:30px;
+">
+
+    <div class="card">
+        <h3>🎨 Custom Designs</h3>
+        <p style="color:#aaa;">Unique tattoos designed for you.</p>
+    </div>
+
+    <div class="card">
+        <h3>🛡️ Hygienic Studio</h3>
+        <p style="color:#aaa;">Medical-grade sterilization.</p>
+    </div>
+
+    <div class="card">
+        <h3>📅 Easy Booking</h3>
+        <p style="color:#aaa;">Book tattoos online in seconds.</p>
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer style="
+    background:#111;
+    padding:20px;
+    text-align:center;
+    margin-top:40px;
+    color:#666;
+">
+    © 2026 Ink Tattoo Studio | Built with Spring Boot & Thymeleaf
+</footer>
+
+</body>
+</html>
